@@ -10,10 +10,6 @@ export default defineComponent({
     const classPrefix = usePrefixClass();
     const gradientClass = usePrefixClass('loading__gradient');
     const classes = [gradientClass.value, `${classPrefix.value}-icon-loading`];
-    return () => (
-      <div class={classes} style={props.style}>
-        <div class={`${gradientClass.value}-conic`} />
-      </div>
-    );
+    return () => <div class={classes} style={props.style}></div>;
   },
 });
