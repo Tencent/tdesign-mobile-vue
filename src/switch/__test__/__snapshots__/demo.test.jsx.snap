@@ -567,11 +567,7 @@ exports[`Switch > Switch mobileVue demo works fine 1`] = `
                     <div
                       class="t-loading__gradient t-icon-loading"
                       style="animation-duration: 800ms; width: 16px; height: 16px;"
-                    >
-                      <div
-                        class="t-loading__gradient-conic"
-                      />
-                    </div>
+                    />
                     <!---->
                     <!---->
                   </div>
@@ -626,11 +622,7 @@ exports[`Switch > Switch mobileVue demo works fine 1`] = `
                     <div
                       class="t-loading__gradient t-icon-loading"
                       style="animation-duration: 800ms; width: 16px; height: 16px;"
-                    >
-                      <div
-                        class="t-loading__gradient-conic"
-                      />
-                    </div>
+                    />
                     <!---->
                     <!---->
                   </div>
@@ -1109,11 +1101,7 @@ exports[`Switch > Switch statusVue demo works fine 1`] = `
                 <div
                   class="t-loading__gradient t-icon-loading"
                   style="animation-duration: 800ms; width: 16px; height: 16px;"
-                >
-                  <div
-                    class="t-loading__gradient-conic"
-                  />
-                </div>
+                />
                 <!---->
                 <!---->
               </div>
@@ -1168,11 +1156,7 @@ exports[`Switch > Switch statusVue demo works fine 1`] = `
                 <div
                   class="t-loading__gradient t-icon-loading"
                   style="animation-duration: 800ms; width: 16px; height: 16px;"
-                >
-                  <div
-                    class="t-loading__gradient-conic"
-                  />
-                </div>
+                />
                 <!---->
                 <!---->
               </div>

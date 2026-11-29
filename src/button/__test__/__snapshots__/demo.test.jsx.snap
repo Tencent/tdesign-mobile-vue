@@ -472,11 +472,7 @@ exports[`Button > Button iconVue demo works fine 1`] = `
       <div
         class="t-loading__gradient t-icon-loading"
         style="animation-duration: 800ms; width: 20px; height: 20px;"
-      >
-        <div
-          class="t-loading__gradient-conic"
-        />
-      </div>
+      />
       <!---->
       <!---->
     </div>
@@ -891,11 +887,7 @@ exports[`Button > Button mobileVue demo works fine 1`] = `
             <div
               class="t-loading__gradient t-icon-loading"
               style="animation-duration: 800ms; width: 20px; height: 20px;"
-            >
-              <div
-                class="t-loading__gradient-conic"
-              />
-            </div>
+            />
             <!---->
             <!---->
           </div>

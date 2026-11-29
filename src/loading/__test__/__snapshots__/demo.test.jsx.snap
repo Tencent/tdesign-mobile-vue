@@ -43,11 +43,7 @@ exports[`Loading > Loading baseVue demo works fine 1`] = `
     <div
       class="t-loading__gradient t-icon-loading"
       style="animation-duration: 800ms; width: 20px; height: 20px;"
-    >
-      <div
-        class="t-loading__gradient-conic"
-      />
-    </div>
+    />
     <!---->
     <!---->
   </div>
@@ -216,11 +212,7 @@ exports[`Loading > Loading horzVue demo works fine 1`] = `
     <div
       class="t-loading__gradient t-icon-loading"
       style="animation-duration: 800ms; width: 20px; height: 20px;"
-    >
-      <div
-        class="t-loading__gradient-conic"
-      />
-    </div>
+    />
     <span
       class="t-loading__text"
     >
@@ -339,11 +331,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
           <div
             class="t-loading__gradient t-icon-loading"
             style="animation-duration: 800ms; width: 20px; height: 20px;"
-          >
-            <div
-              class="t-loading__gradient-conic"
-            />
-          </div>
+          />
           <!---->
           <!---->
         </div>
@@ -461,11 +449,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
           <div
             class="t-loading__gradient t-icon-loading"
             style="animation-duration: 800ms; width: 20px; height: 20px;"
-          >
-            <div
-              class="t-loading__gradient-conic"
-            />
-          </div>
+          />
           <span
             class="t-loading__text"
           >
@@ -568,11 +552,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
             <div
               class="t-loading__gradient t-icon-loading"
               style="animation-duration: 800ms; width: 20px; height: 20px;"
-            >
-              <div
-                class="t-loading__gradient-conic"
-              />
-            </div>
+            />
             <span
               class="t-loading__text"
             >
@@ -716,11 +696,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
           <div
             class="t-loading__gradient t-icon-loading"
             style="animation-duration: 800ms; width: 26px; height: 26px;"
-          >
-            <div
-              class="t-loading__gradient-conic"
-            />
-          </div>
+          />
           <span
             class="t-loading__text"
           >
@@ -747,11 +723,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
           <div
             class="t-loading__gradient t-icon-loading"
             style="animation-duration: 800ms; width: 22px; height: 22px;"
-          >
-            <div
-              class="t-loading__gradient-conic"
-            />
-          </div>
+          />
           <span
             class="t-loading__text"
           >
@@ -778,11 +750,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
           <div
             class="t-loading__gradient t-icon-loading"
             style="animation-duration: 800ms; width: 20px; height: 20px;"
-          >
-            <div
-              class="t-loading__gradient-conic"
-            />
-          </div>
+          />
           <span
             class="t-loading__text"
           >
@@ -830,11 +798,7 @@ exports[`Loading > Loading mobileVue demo works fine 1`] = `
           <div
             class="t-loading__gradient t-icon-loading"
             style="animation-duration: 600ms; width: 20px; height: 20px;"
-          >
-            <div
-              class="t-loading__gradient-conic"
-            />
-          </div>
+          />
           <span
             class="t-loading__text"
           >
@@ -983,11 +947,7 @@ exports[`Loading > Loading sizeVue demo works fine 1`] = `
       <div
         class="t-loading__gradient t-icon-loading"
         style="animation-duration: 800ms; width: 26px; height: 26px;"
-      >
-        <div
-          class="t-loading__gradient-conic"
-        />
-      </div>
+      />
       <span
         class="t-loading__text"
       >
@@ -1014,11 +974,7 @@ exports[`Loading > Loading sizeVue demo works fine 1`] = `
       <div
         class="t-loading__gradient t-icon-loading"
         style="animation-duration: 800ms; width: 22px; height: 22px;"
-      >
-        <div
-          class="t-loading__gradient-conic"
-        />
-      </div>
+      />
       <span
         class="t-loading__text"
       >
@@ -1045,11 +1001,7 @@ exports[`Loading > Loading sizeVue demo works fine 1`] = `
       <div
         class="t-loading__gradient t-icon-loading"
         style="animation-duration: 800ms; width: 20px; height: 20px;"
-      >
-        <div
-          class="t-loading__gradient-conic"
-        />
-      </div>
+      />
       <span
         class="t-loading__text"
       >
@@ -1079,11 +1031,7 @@ exports[`Loading > Loading speedVue demo works fine 1`] = `
       <div
         class="t-loading__gradient t-icon-loading"
         style="animation-duration: 600ms; width: 20px; height: 20px;"
-      >
-        <div
-          class="t-loading__gradient-conic"
-        />
-      </div>
+      />
       <span
         class="t-loading__text"
       >
@@ -1139,11 +1087,7 @@ exports[`Loading > Loading vertVue demo works fine 1`] = `
     <div
       class="t-loading__gradient t-icon-loading"
       style="animation-duration: 800ms; width: 20px; height: 20px;"
-    >
-      <div
-        class="t-loading__gradient-conic"
-      />
-    </div>
+    />
     <span
       class="t-loading__text"
     >

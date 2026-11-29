@@ -8,11 +8,7 @@ exports[`Loading.vue > props > :inheritColor 1`] = `
   <div
     class="t-loading__gradient t-icon-loading"
     style="animation-duration: 800ms; width: 20px; height: 20px;"
-  >
-    <div
-      class="t-loading__gradient-conic"
-    />
-  </div>
+  />
   <!---->
   <!---->
 </div>
@@ -26,11 +22,7 @@ exports[`Loading.vue > props > :pause 1`] = `
   <div
     class="t-loading__gradient t-icon-loading"
     style="animation-play-state: paused; animation-duration: 800ms; width: 20px; height: 20px;"
-  >
-    <div
-      class="t-loading__gradient-conic"
-    />
-  </div>
+  />
   <!---->
   <!---->
 </div>
@@ -44,11 +36,7 @@ exports[`Loading.vue > props > :reverse 1`] = `
   <div
     class="t-loading__gradient t-icon-loading"
     style="animation-direction: reverse; animation-duration: 800ms; width: 20px; height: 20px;"
-  >
-    <div
-      class="t-loading__gradient-conic"
-    />
-  </div>
+  />
   <!---->
   <!---->
 </div>
