@@ -5,6 +5,27 @@ toc: false
 spline: explain
 ---
 
+## 🌈 1.17.3 `2026-11-30`
+
+### 🚀 Features
+
+- `Comment`: 新增 `onLongPress` 属性 @anlyyao ([#2419](https://github.com/Tencent/tdesign-mobile-vue/pull/2419))
+- `Popup`: 新增 `maxWidth` 属性，仅顶部和底部弹出生效，配合基础居中样式适配宽屏。 @Huuyii-sleeping ([#2414](https://github.com/Tencent/tdesign-mobile-vue/pull/2414))
+- `SwipeCell`: 新增 `fullSwipe` 属性 @anlyyao ([#2418](https://github.com/Tencent/tdesign-mobile-vue/pull/2418))
+
+### 🐞 Bug Fixes
+
+- `Comment`: 修复评论正文字号、正文与操作项间距等多处样式错误 @anlyyao ([#2419](https://github.com/Tencent/tdesign-mobile-vue/pull/2419))
+- `DropdownItem`: 禁用已展开的下拉菜单后，面板直接收起，不再接受选项操作 @Xapollon430 ([#2404](https://github.com/Tencent/tdesign-mobile-vue/pull/2404))
+- `Message`: 修复阴影样式错误，将 `@shadow-4` 改为 `@shadow-1` @anlyyao ([common#2800](https://github.com/Tencent/tdesign-common/pull/2800))
+- `Popup`: CSS 过渡动画与时长保持同步 @lnuxe [2406](https://github.com/Tencent/tdesign-mobile-vue/pull/2406)  @Jesse205 [commmon#2703](https://github.com/Tencent/tdesign-common/pull/2703) @lnuxe ([#2406](https://github.com/Tencent/tdesign-mobile-vue/pull/2406))
+- `Slider`: 修复拖动过程中修改 min/max 边界后 dragend 仍返回越界值的问题 @Xapollon430 ([#2428](https://github.com/Tencent/tdesign-mobile-vue/pull/2428))
+
+### 🚧 Others
+
+- 提升 `tdesign-icons-vue-next` 依赖下限到 `^0.4.12`（修复 `Check1Icon` 等新图标导出缺失） @lnuxe ([#2425](https://github.com/Tencent/tdesign-mobile-vue/pull/2425))
+-  统一组件分割线变量，将 `@border-color` 替换为 `@component-stroke` @anlyyao ([common#2800](https://github.com/Tencent/tdesign-common/pull/2800))
+
 ## 🌈 1.17.2 `2026-11-19`
 
 ### 🚀 Features

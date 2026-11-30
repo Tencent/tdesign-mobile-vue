@@ -1,7 +1,7 @@
 {
   "name": "tdesign-mobile-vue",
   "purename": "tdesign",
-  "version": "1.17.2",
+  "version": "1.17.3",
   "description": "tdesign-mobile-vue",
   "author": "TDesign Group",
   "packageManager": "pnpm@10.2.0",
@@ -68,7 +68,6 @@
     "lib",
     "cjs",
     "dist",
-    "typings",
     "LICENSE",
     "README.md",
     "CHANGELOG.md",
