@@ -262,6 +262,7 @@ export default defineComponent({
           onPageChange={onInnerPageChange}
           onScroll={onPrimaryTableScroll}
           onRowClick={p.expandOnRowClick || p.selectOnRowClick ? onInnerRowClick : p.onRowClick}
+          v-slots={context.slots}
         />
       );
     };

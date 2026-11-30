@@ -220,24 +220,24 @@ describe('TreeSelect', () => {
     });
 
     it('value[string]', () => {
-      // string 值按层级索引取字符：首字符命中第一级选项，后续层级无命中回退第一项
+      // 标量 string 无法解析为层级路径：各级回退第一项并正常展示激活态
       const wrapper = mount(<TreeSelect options={options} value="2" />);
       expect(wrapper.findAll('.t-tree-select__column')).toHaveLength(3);
       const $sideBarItems = wrapper.findAll('.t-side-bar-item');
-      expect($sideBarItems[1].element.classList.contains('t-side-bar-item--active')).toBe(true);
-      expect($sideBarItems[0].element.classList.contains('t-side-bar-item--active')).toBe(false);
-      // 后继层级回退到「一级二」第一项路径
-      expect(wrapper.text()).toContain('二级四');
-      expect(wrapper.findAll('.t-tree-select__item--active')).toHaveLength(0);
+      expect($sideBarItems[0].element.classList.contains('t-side-bar-item--active')).toBe(true);
+      expect($sideBarItems[1].element.classList.contains('t-side-bar-item--active')).toBe(false);
+      expect(wrapper.findAll('.t-tree-select__item--active')).toHaveLength(1);
+      expect(wrapper.find('.t-tree-select__item--active').text()).toContain('二级一');
+      expect(wrapper.findAll('.t-radio__icon--checked')).toHaveLength(1);
     });
 
     it('value[number]', () => {
-      // number 值无法按层级索引：各层级回退第一项且无激活态
+      // 标量 number 无法解析为层级路径：各级回退第一项并正常展示激活态
       const wrapper = mount(<TreeSelect options={numberOptions} value={2} />);
       expect(wrapper.findAll('.t-tree-select__column')).toHaveLength(3);
-      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(0);
-      expect(wrapper.findAll('.t-tree-select__item--active')).toHaveLength(0);
-      expect(wrapper.findAll('.t-radio__icon--checked')).toHaveLength(0);
+      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(1);
+      expect(wrapper.findAll('.t-tree-select__item--active')).toHaveLength(1);
+      expect(wrapper.findAll('.t-radio__icon--checked')).toHaveLength(1);
       // 各列内容按第一项路径展开
       expect(wrapper.text()).toContain('二级一');
       expect(wrapper.text()).toContain('三级一');
@@ -255,14 +255,14 @@ describe('TreeSelect', () => {
     it('modelValue[string]', () => {
       const wrapper = mount(<TreeSelect options={options} modelValue="2" />);
       const $sideBarItems = wrapper.findAll('.t-side-bar-item');
-      expect($sideBarItems[1].element.classList.contains('t-side-bar-item--active')).toBe(true);
-      expect($sideBarItems[0].element.classList.contains('t-side-bar-item--active')).toBe(false);
+      expect($sideBarItems[0].element.classList.contains('t-side-bar-item--active')).toBe(true);
+      expect($sideBarItems[1].element.classList.contains('t-side-bar-item--active')).toBe(false);
     });
 
     it('modelValue[number]', () => {
       const wrapper = mount(<TreeSelect options={numberOptions} modelValue={2} />);
       expect(wrapper.findAll('.t-tree-select__column')).toHaveLength(3);
-      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(0);
+      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(1);
       expect(wrapper.text()).toContain('二级一');
     });
 
@@ -275,14 +275,14 @@ describe('TreeSelect', () => {
     it('defaultValue[string]', () => {
       const wrapper = mount(<TreeSelect options={options} defaultValue="2" />);
       const $sideBarItems = wrapper.findAll('.t-side-bar-item');
-      expect($sideBarItems[1].element.classList.contains('t-side-bar-item--active')).toBe(true);
-      expect($sideBarItems[0].element.classList.contains('t-side-bar-item--active')).toBe(false);
+      expect($sideBarItems[0].element.classList.contains('t-side-bar-item--active')).toBe(true);
+      expect($sideBarItems[1].element.classList.contains('t-side-bar-item--active')).toBe(false);
     });
 
     it('defaultValue[number]', () => {
       const wrapper = mount(<TreeSelect options={numberOptions} defaultValue={2} />);
       expect(wrapper.findAll('.t-tree-select__column')).toHaveLength(3);
-      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(0);
+      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(1);
       expect(wrapper.text()).toContain('二级一');
     });
 

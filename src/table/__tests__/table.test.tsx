@@ -2,6 +2,7 @@ import { vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import TTable from '../base-table';
+import Table from '../index';
 import ConfigProvider from '../../config-provider';
 import type { BaseTableCol, TableRowData } from '../type';
 import config from '../../config';
@@ -183,13 +184,18 @@ describe('Table', () => {
         { colKey: 'applicant', title: '标题', ellipsis: true },
         { colKey: 'status', title: '状态' },
       ];
+      // BaseTable 仅负责应用省略样式类
       const wrapper = mount(TTable, { props: { rowKey: 'index', data, columns: ellipsisColumns } });
       const thList = wrapper.findAll('thead th');
       expect(thList[0].classes()).toContain(`${name}-td--ellipsis`);
       expect(thList[1].classes(`${name}-td--ellipsis`)).toBe(false);
       const td = wrapper.find('tbody tr').find('td');
       expect(td.classes()).toContain(`${name}-td--ellipsis`);
-      expect(td.find('div').classes()).toEqual([`${name}__ellipsis`, `${prefix}-text-ellipsis`]);
+
+      // 公开 Table（PrimaryTable）额外把单元格内容包装为超出省略浮层
+      const primaryWrapper = mount(Table, { props: { rowKey: 'index', data, columns: ellipsisColumns } });
+      const primaryTd = primaryWrapper.find('tbody tr').find('td');
+      expect(primaryTd.find(`.${name}__ellipsis`).classes()).toEqual([`${name}__ellipsis`, `${prefix}-text-ellipsis`]);
     });
 
     // 源码仅将 ellipsis 作为超出省略的开关使用，未实现 TNode 自定义省略浮层内容的渲染
@@ -661,8 +667,8 @@ describe('Table', () => {
       const wrapper = mount(TTable, { props: { rowKey: 'index', data, columns, onScroll: fn } });
       await wrapper.find(`.${name}__content`).trigger('scroll');
       expect(fn).toHaveBeenCalledTimes(1);
-      // 源码实际传入 { params: e }，与类型声明 ({ e: Event }) 不一致
-      expect(fn).toHaveBeenCalledWith({ params: expect.any(Event) });
+      // develop 已修复为与类型声明一致的 { e: Event }（旧实现误传 { params: e }）
+      expect(fn).toHaveBeenCalledWith({ e: expect.any(Event) });
     });
 
     it('scrollToBottom', async () => {

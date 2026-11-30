@@ -4,7 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import useDrag from '../hooks/useDrag';
 import useUpload from '../hooks/useUpload';
 import UploadProps from '../props';
+import UploadInternalProps from '../internal-props';
 import type { TdUploadProps, UploadFile } from '../type';
+
+// 与 upload.tsx 的真实声明保持一致：平台生成的 props + 内部扩展 props
+const UploadFullProps = { ...UploadProps, ...UploadInternalProps };
 
 enableAutoUnmount(afterEach);
 
@@ -45,7 +49,7 @@ const mountDragHost = (props: TdUploadProps = {}) => {
   const toUploadFiles = shallowRef<UploadFile[]>([]);
   const wrapper = mount(
     {
-      props: UploadProps,
+      props: UploadFullProps,
       setup(props: TdUploadProps) {
         const state = useDrag(
           props,
@@ -86,7 +90,7 @@ const mountUploadHost = (props: TdUploadProps = {}) => {
   let upload: ReturnType<typeof useUpload> | undefined;
   const wrapper = mount(
     {
-      props: UploadProps,
+      props: UploadFullProps,
       setup(props: TdUploadProps) {
         const state = useUpload(props);
         upload = state;
