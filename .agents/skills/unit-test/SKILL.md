@@ -25,6 +25,7 @@ description: 按 tdesign-mobile-vue 规范编写、补充、迁移或审查 Vue 
 - 每个测试文件调用 `enableAutoUnmount(afterEach)` 清理实例；过渡和异步浮层等待用 `test/utils/flush.ts` 的 `flush` / `finishTransitions`。
 - 枚举 Prop 用 `it.each([...])('prop[%s]')` 逐值生成用例，不写 `theme[list/grid]` 合并标题；多类型 Prop 拆成 `prop[type]` 独立用例。
 - jsdom 无布局、无真实输入：尺寸/定位用 `test/utils/mock-rect.ts`，输入用 `test/utils/input.ts`，手势用 `test/utils/touch.ts`。
+- 组件内部引用的组件不加测试案例：未在组件 `index.ts` 公开导出、仅供宿主组件内部渲染的组件（如 `tab-nav-item`、`picker-item`、`action-sheet-grid` 等）不单独编写测试文件，行为通过宿主组件的公开 API 测试覆盖。
 - `demo.test.jsx` 由脚本生成，禁止手写修改；新增 demos 后执行 `pnpm run test:demo` 重新生成。
 - Issue 回归用例在对应 `it` 紧邻上方标注 `// Issue: <完整 Issue URL>`，不只写编号。
 

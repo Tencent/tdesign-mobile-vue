@@ -58,6 +58,7 @@ pnpm run test:snap-update
 - 组件本身的功能和行为。
 - 组件内部的 hooks（自定义 Hook）。
 - 组件内部的 utils（工具函数）。
+- 组件内部引用的组件不加测试案例：未在组件 `index.ts` 中公开导出、仅供宿主组件内部渲染的内部组件不单独撰写测试用例，其行为通过宿主组件的公开 API（props/events/slots）测试覆盖。组件内部 hooks、utils 仍按上述规则测试。
 
 ### 测试环境与挂载约定
 
@@ -71,7 +72,7 @@ pnpm run test:snap-update
 - 测试文件统一放置在组件目录 `src/[组件名]/__tests__/` 中，例如 `src/watermark/__tests__/watermark.test.tsx`。
 - 组件测试文件：`[组件名].test.tsx`，例如 `watermark.test.tsx`。
 - 插件测试文件：`[组件名].plugin.test.tsx`，例如 `drawer.plugin.test.tsx`。插件测试必须独立于组件测试文件；插件的创建、安装和返回实例方法均放在插件测试文件中。
-- 多子组件场景：每个子组件单独编写测试文件，例如 `form.test.tsx` 和 `form-item.test.tsx`，同样放在 `src/form/__tests__/` 下。
+- 多子组件场景：每个公开导出的子组件单独编写测试文件，例如 `form.test.tsx` 和 `form-item.test.tsx`，同样放在 `src/form/__tests__/` 下。未公开导出的内部组件不编写测试文件，例如 `tab-nav-item`、`picker-item`、`action-sheet-grid`、`action-sheet-list`、`calendar/template`、`ellipsis`、`loading/icon/*`。
 - 组件内部 hooks 测试文件：`[组件名].hooks.test.tsx`，例如 `form.hooks.test.tsx`。
 - 仓库级共享 hooks（`src/hooks`）的测试放在 `src/hooks/__tests__/`，命名 `[hook 名].hooks.test.tsx`，例如 `tnode.hooks.test.tsx`。
 - 组件内部 utils 测试文件：`[组件名].utils.test.tsx`，例如 `config-provider.utils.test.tsx`。
