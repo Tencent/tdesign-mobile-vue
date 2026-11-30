@@ -1,5 +1,5 @@
 import { config, mount } from '@vue/test-utils';
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { ref } from 'vue';
 import { CloseIcon } from 'tdesign-icons-vue-next';
 import Popup from '../index';
@@ -82,6 +82,25 @@ describe('popup', () => {
       // expect(wrapper.find('.t-popup').attributes('style')).toContain('z-index: 17000');
     });
 
+    it(': duration keeps the CSS animation in sync with the transition timer', async () => {
+      // Transition 只等待 duration 毫秒就会移除过渡类，而过渡类里的 CSS 动画时长在样式表中是固定值，
+      // 不一致时动画会被提前打断，元素在最后一帧跳回初始样式。
+      const wrapper = mount(Popup, {
+        props: {
+          visible: true,
+          duration: 240,
+        },
+        attachTo: document.body,
+      });
+      const style = document.body.querySelector('.t-popup').getAttribute('style');
+      expect(style).toContain('animation-duration: 240ms');
+      // 末帧保持由 common 的 _transition.less（animation ... both）提供，组件不再写内联 fill-mode
+      expect(style).not.toContain('animation-fill-mode');
+      expect(style).toContain('transition-duration: 240ms');
+
+      wrapper.unmount();
+    });
+
     it(': transitionName', async () => {
       const wrapper = mount(Popup, {
         props: {
@@ -147,5 +166,59 @@ describe('popup', () => {
       // wrapper.findComponent(Popup).vm.afterLeave();
       // expect(closed).toBeCalledTimes(1);
     });
+  });
+});
+
+describe('Popup maxWidth', () => {
+  let wrapper;
+
+  const render = (props = {}, attrs = {}) => {
+    wrapper = mount(Popup, {
+      props: { visible: true, ...props },
+      attrs,
+      global: { stubs: { teleport: false, transition: true } },
+    });
+    return wrapper.get('.t-popup');
+  };
+
+  afterEach(() => wrapper?.unmount());
+
+  it('does not add a width limit when omitted', () => {
+    const popup = render({ placement: 'bottom' }, { style: { width: '320px' } });
+    expect(popup.element.style.maxWidth).toBe('');
+    expect(popup.element.style.width).toBe('320px');
+  });
+
+  it.each(['top', 'bottom'])('supports updating and removing maxWidth for %s', async (placement) => {
+    const popup = render({ placement, maxWidth: 600 });
+    expect(popup.element.style.maxWidth).toBe('600px');
+    expect(popup.attributes('maxwidth')).toBeUndefined();
+
+    await wrapper.setProps({ maxWidth: '70vw' });
+    expect(popup.element.style.maxWidth).toBe('70vw');
+
+    await wrapper.setProps({ maxWidth: 'none' });
+    expect(popup.element.style.maxWidth).toBe('none');
+
+    await wrapper.setProps({ maxWidth: undefined });
+    expect(popup.element.style.maxWidth).toBe('');
+  });
+
+  it('accepts zero as a numeric width', () => {
+    const popup = render({ placement: 'bottom', maxWidth: 0 });
+    expect(popup.element.style.maxWidth).toBe('0px');
+  });
+
+  it.each(['left', 'right', 'center'])('does not change %s popups', (placement) => {
+    const popup = render({ placement, maxWidth: 100 });
+    expect(popup.element.style.maxWidth).toBe('');
+  });
+
+  it('removes the limit when placement changes and restores it when changed back', async () => {
+    const popup = render({ placement: 'bottom', maxWidth: 600 });
+    await wrapper.setProps({ placement: 'left' });
+    expect(popup.element.style.maxWidth).toBe('');
+    await wrapper.setProps({ placement: 'top' });
+    expect(popup.element.style.maxWidth).toBe('600px');
   });
 });
