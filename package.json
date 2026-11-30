@@ -68,7 +68,6 @@
     "lib",
     "cjs",
     "dist",
-    "typings",
     "LICENSE",
     "README.md",
     "CHANGELOG.md",
