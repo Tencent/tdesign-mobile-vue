@@ -111,37 +111,37 @@ describe('Popup', () => {
     it('maxWidth[number]', async () => {
       const { wrapper, content } = await mountPopup({ visible: true, placement: 'bottom', maxWidth: 600 });
       const popup = content.get('.t-popup');
-      expect(popup.element.style.maxWidth).toBe('600px');
+      expect(popup.attributes('style')).toContain('max-width: 600px');
       // 0 是合法宽度
       await wrapper.setProps({ maxWidth: 0 });
-      expect(popup.element.style.maxWidth).toBe('0px');
+      expect(popup.attributes('style')).toContain('max-width: 0px');
       // 移除后不限制宽度
       await wrapper.setProps({ maxWidth: undefined });
-      expect(popup.element.style.maxWidth).toBe('');
+      expect(popup.attributes('style')).not.toContain('max-width');
     });
 
     it('maxWidth[string]', async () => {
       const { wrapper, content } = await mountPopup({ visible: true, placement: 'bottom', maxWidth: '70vw' });
       const popup = content.get('.t-popup');
-      expect(popup.element.style.maxWidth).toBe('70vw');
+      expect(popup.attributes('style')).toContain('max-width: 70vw');
       await wrapper.setProps({ maxWidth: 'none' });
-      expect(popup.element.style.maxWidth).toBe('none');
+      expect(popup.attributes('style')).toContain('max-width: none');
     });
 
     it('maxWidth[number] & placement[...]', async () => {
       // 仅上下方向应用 maxWidth
       const left = await mountPopup({ visible: true, placement: 'left', maxWidth: 100 });
-      expect(left.content.get('.t-popup').element.style.maxWidth).toBe('');
+      expect(left.content.get('.t-popup').attributes('style')).not.toContain('max-width');
       const right = await mountPopup({ visible: true, placement: 'right', maxWidth: 100 });
-      expect(right.content.get('.t-popup').element.style.maxWidth).toBe('');
+      expect(right.content.get('.t-popup').attributes('style')).not.toContain('max-width');
       const center = await mountPopup({ visible: true, placement: 'center', maxWidth: 100 });
-      expect(center.content.get('.t-popup').element.style.maxWidth).toBe('');
+      expect(center.content.get('.t-popup').attributes('style')).not.toContain('max-width');
       // 切换方向移除限制，切回后恢复
       const { wrapper, content } = await mountPopup({ visible: true, placement: 'bottom', maxWidth: 600 });
       await wrapper.setProps({ placement: 'left' });
-      expect(content.get('.t-popup').element.style.maxWidth).toBe('');
+      expect(content.get('.t-popup').attributes('style')).not.toContain('max-width');
       await wrapper.setProps({ placement: 'top' });
-      expect(content.get('.t-popup').element.style.maxWidth).toBe('600px');
+      expect(content.get('.t-popup').attributes('style')).toContain('max-width: 600px');
     });
 
     it('overlayProps[object]', async () => {

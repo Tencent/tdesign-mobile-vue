@@ -294,12 +294,13 @@ describe('Picker', () => {
       // falsy 0 是合法选项值，不能被当成「未设置」
       const onConfirmZero = vi.fn();
       const zeroWrapper = mountPicker({
+        // PickerColumnItem['value'] 公开类型仅声明 string，运行时支持 number
         columns: [
           [
             { label: 'A', value: 1 },
             { label: 'B', value: 0 },
           ],
-        ],
+        ] as unknown as TdPickerProps['columns'],
         defaultValue: [0],
         onConfirm: onConfirmZero,
       });
@@ -319,7 +320,7 @@ describe('Picker', () => {
             { label: 'A', value: 1 },
             { label: 'B', value: 2 },
           ],
-        ],
+        ] as unknown as TdPickerProps['columns'],
         defaultValue: [99],
         onConfirm: onConfirmMissing,
       });

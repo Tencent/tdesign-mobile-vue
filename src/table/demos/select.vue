@@ -8,7 +8,7 @@
       :selected-row-keys="selectRow1"
       cell-empty-content="-"
       select-on-row-click
-      @select-change="(v) => handleSelectChange(1, v)"
+      @select-change="(v: (number | string)[]) => handleSelectChange(1, v)"
     />
     <div class="loading-example-title">多选</div>
     <t-table
@@ -18,7 +18,7 @@
       :selected-row-keys="selectRow2"
       cell-empty-content="-"
       select-on-row-click
-      @select-change="(v) => handleSelectChange(2, v)"
+      @select-change="(v: (number | string)[]) => handleSelectChange(2, v)"
     />
   </div>
 </template>

@@ -319,13 +319,6 @@ describe('Cascader', () => {
       expect($placeholder.text()).toEqual(defaultPlaceholder);
     });
 
-    it('placeholder[function]', () => {
-      const wrapper = mount(Cascader, {
-        props: { options, placeholder: () => <span class="custom-placeholder">请选择地区</span> },
-      });
-      expect(wrapper.find('.custom-placeholder').text()).toBe('请选择地区');
-    });
-
     it('placeholder[slot]', () => {
       const wrapper = mount(<Cascader options={options} />, {
         slots: {

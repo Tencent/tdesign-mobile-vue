@@ -5,10 +5,12 @@ import useDrag from '../hooks/useDrag';
 import useUpload from '../hooks/useUpload';
 import UploadProps from '../props';
 import UploadInternalProps from '../internal-props';
+import type { TdUploadInternalProps } from '../internal-props';
 import type { TdUploadProps, UploadFile } from '../type';
 
 // 与 upload.tsx 的真实声明保持一致：平台生成的 props + 内部扩展 props
 const UploadFullProps = { ...UploadProps, ...UploadInternalProps };
+type UploadHostProps = TdUploadProps & Partial<TdUploadInternalProps>;
 
 enableAutoUnmount(afterEach);
 
@@ -43,14 +45,14 @@ const mockRect = (element: Element, left: number, top: number, width: number, he
     toJSON: () => ({}),
   });
 
-const mountDragHost = (props: TdUploadProps = {}) => {
+const mountDragHost = (props: UploadHostProps = {}) => {
   let drag: ReturnType<typeof useDrag> | undefined;
   const setUploadValue = vi.fn();
   const toUploadFiles = shallowRef<UploadFile[]>([]);
   const wrapper = mount(
     {
       props: UploadFullProps,
-      setup(props: TdUploadProps) {
+      setup(props: TdUploadProps & TdUploadInternalProps) {
         const state = useDrag(
           props,
           computed(() => 't-upload'),
@@ -86,18 +88,18 @@ const mountDragHost = (props: TdUploadProps = {}) => {
   return { wrapper, drag, items, setUploadValue, toUploadFiles };
 };
 
-const mountUploadHost = (props: TdUploadProps = {}) => {
+const mountUploadHost = (props: UploadHostProps = {}) => {
   let upload: ReturnType<typeof useUpload> | undefined;
   const wrapper = mount(
     {
       props: UploadFullProps,
-      setup(props: TdUploadProps) {
+      setup(props: TdUploadProps & TdUploadInternalProps) {
         const state = useUpload(props);
         upload = state;
         return () => <input ref={state.inputRef} type="file" onChange={state.onNormalFileChange} />;
       },
     },
-    { props },
+    { props: props as unknown as TdUploadProps & TdUploadInternalProps },
   );
   if (!upload) throw new Error('Expected useUpload to initialize');
   return { wrapper, upload };
