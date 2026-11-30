@@ -275,6 +275,18 @@ describe('Slider', () => {
       expect(getStyleValue(single.find(`.${classPrefix}__line--single`).attributes('style'), 'width')).toBeCloseTo(
         34.3,
       );
+
+      // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2408
+      // range 未给值时不报错，且默认取满量程；显式 defaultValue 优先
+      const noValue = mount(Slider, { props: { range: true } });
+      await nextTick();
+      expect(noValue.find(`.${classPrefix}`).exists()).toBe(true);
+      const withBounds = mount(Slider, { props: { range: true, min: 10, max: 60 } });
+      await nextTick();
+      expect(withBounds.findAll(`.${classPrefix}__dot`).length).toBe(2);
+      const withDefaultValue = mount(Slider, { props: { range: true, defaultValue: [20, 30] } });
+      await nextTick();
+      expect(withDefaultValue.find(`.${classPrefix}`).exists()).toBe(true);
     });
 
     it('showExtremeValue[boolean]', async () => {
@@ -602,6 +614,29 @@ describe('Slider', () => {
       await trigger($dot, 'touchcancel', 100, 0);
       expect(onDragend).toHaveBeenCalledTimes(2);
       expect(onDragend.mock.calls[1][0]).toBe(24);
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2428
+    it('dragend clamps value after bounds change', async () => {
+      const onChange = vi.fn();
+      const onDragend = vi.fn();
+      mockElementRect(HORIZONTAL_RECT);
+
+      const wrapper = mount(Slider, {
+        props: {
+          defaultValue: 85,
+          onChange,
+          onDragend,
+        },
+      });
+      const $dot = wrapper.find(`.${classPrefix}__dot`);
+
+      // 拖动中途收窄量程，松手时最终值需钳制到新上界
+      await trigger($dot, 'touchstart', 0, 0);
+      await wrapper.setProps({ max: 60 });
+      await trigger($dot, 'touchend', 0, 0);
+      expect(onDragend).toHaveBeenCalledWith(60, expect.any(Object));
+      expect(onChange).toHaveBeenCalledWith(60);
     });
   });
 });

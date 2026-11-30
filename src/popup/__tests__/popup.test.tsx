@@ -96,6 +96,52 @@ describe('Popup', () => {
       expect(onOpened).not.toHaveBeenCalled();
       await finishTransitions();
       expect(onOpened).toHaveBeenCalledTimes(1);
+
+      // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2406
+      // CSS 动画时长需与 duration 同步，防止过渡类中的固定动画时长提前打断动画
+      const { content } = await mountPopup({ visible: true, duration: 240 });
+      const style = content.get('.t-popup').attributes('style');
+      expect(style).toContain('animation-duration: 240ms');
+      expect(style).toContain('transition-duration: 240ms');
+      // 末帧保持由 common 的 _transition.less（animation ... both）提供，组件不再写内联 fill-mode
+      expect(style).not.toContain('animation-fill-mode');
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2414
+    it('maxWidth[number]', async () => {
+      const { wrapper, content } = await mountPopup({ visible: true, placement: 'bottom', maxWidth: 600 });
+      const popup = content.get('.t-popup');
+      expect(popup.element.style.maxWidth).toBe('600px');
+      // 0 是合法宽度
+      await wrapper.setProps({ maxWidth: 0 });
+      expect(popup.element.style.maxWidth).toBe('0px');
+      // 移除后不限制宽度
+      await wrapper.setProps({ maxWidth: undefined });
+      expect(popup.element.style.maxWidth).toBe('');
+    });
+
+    it('maxWidth[string]', async () => {
+      const { wrapper, content } = await mountPopup({ visible: true, placement: 'bottom', maxWidth: '70vw' });
+      const popup = content.get('.t-popup');
+      expect(popup.element.style.maxWidth).toBe('70vw');
+      await wrapper.setProps({ maxWidth: 'none' });
+      expect(popup.element.style.maxWidth).toBe('none');
+    });
+
+    it('maxWidth[number] & placement[...]', async () => {
+      // 仅上下方向应用 maxWidth
+      const left = await mountPopup({ visible: true, placement: 'left', maxWidth: 100 });
+      expect(left.content.get('.t-popup').element.style.maxWidth).toBe('');
+      const right = await mountPopup({ visible: true, placement: 'right', maxWidth: 100 });
+      expect(right.content.get('.t-popup').element.style.maxWidth).toBe('');
+      const center = await mountPopup({ visible: true, placement: 'center', maxWidth: 100 });
+      expect(center.content.get('.t-popup').element.style.maxWidth).toBe('');
+      // 切换方向移除限制，切回后恢复
+      const { wrapper, content } = await mountPopup({ visible: true, placement: 'bottom', maxWidth: 600 });
+      await wrapper.setProps({ placement: 'left' });
+      expect(content.get('.t-popup').element.style.maxWidth).toBe('');
+      await wrapper.setProps({ placement: 'top' });
+      expect(content.get('.t-popup').element.style.maxWidth).toBe('600px');
     });
 
     it('overlayProps[object]', async () => {

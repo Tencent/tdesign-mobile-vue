@@ -4,7 +4,9 @@ import { nextTick } from 'vue';
 import TTable from '../base-table';
 import Table from '../index';
 import ConfigProvider from '../../config-provider';
-import type { BaseTableCol, TableRowData } from '../type';
+import type { BaseTableCol, PrimaryTableCol, TableRowData } from '../type';
+import PrimaryTable from '../primary-table';
+import { Checkbox } from '../../checkbox';
 import config from '../../config';
 
 const { prefix } = config;
@@ -707,6 +709,77 @@ describe('Table', () => {
         slots: { default: () => <TTable rowKey="index" data={[]} columns={columns} /> },
       });
       expect(wrapper.find(`.${name}__empty`).text()).toBe('Global Empty Text');
+    });
+  });
+
+  // PrimaryTable（公开 Table）在 BaseTable 之上提供的筛选、行选等能力
+  describe('PrimaryTable', () => {
+    const primaryData: TableRowData[] = [
+      { key: '1', applicant: '内容1', status: 0 },
+      { key: '2', applicant: '内容2', status: 1 },
+    ];
+    const filterColumns: PrimaryTableCol[] = [
+      {
+        colKey: 'status',
+        title: '状态',
+        filter: {
+          type: 'single',
+          list: [
+            { label: '通过', value: 0 },
+            { label: '失败', value: 1 },
+          ],
+        },
+      },
+      { colKey: 'applicant', title: '申请人' },
+    ];
+    const selectColumns: PrimaryTableCol[] = [
+      { colKey: 'row-select', type: 'multiple', width: 30 },
+      { colKey: 'applicant', title: '申请人' },
+    ];
+
+    it('columns.filter[object]', () => {
+      const wrapper = mount(
+        <PrimaryTable rowKey="key" data={primaryData} columns={filterColumns} filterValue={{ status: 0 }} />,
+      );
+      // 可筛选列头渲染筛选图标
+      expect(wrapper.find(`.${name}__filter-icon`).exists()).toBe(true);
+    });
+
+    it('selectedRowKeys[array]', () => {
+      const wrapper = mount(
+        <PrimaryTable rowKey="key" data={primaryData} columns={selectColumns} selectedRowKeys={['1']} />,
+      );
+      // 行选列渲染复选框（表头 + 数据行），选中行带高亮类
+      expect(wrapper.findAllComponents(Checkbox).length).toBe(primaryData.length + 1);
+      expect(wrapper.find(`.${name}__row--selected`).exists()).toBe(true);
+    });
+
+    it('selectChange', async () => {
+      const onSelectChange = vi.fn();
+      const wrapper = mount(
+        <PrimaryTable rowKey="key" data={primaryData} columns={selectColumns} onSelectChange={onSelectChange} />,
+      );
+      // 点击第一行复选框触发 selectChange，参数含选中行键与选中行数据
+      await wrapper.findAllComponents(Checkbox)[1].trigger('click');
+      expect(onSelectChange).toHaveBeenCalledTimes(1);
+      const [selectedRowKeys, options] = onSelectChange.mock.calls[0];
+      expect(selectedRowKeys).toEqual(['1']);
+      expect(options.selectedRowData.map((row: TableRowData) => row.key)).toEqual(['1']);
+    });
+
+    it('selectOnRowClick[boolean]', async () => {
+      const onSelectChange = vi.fn();
+      const wrapper = mount(
+        <PrimaryTable
+          rowKey="key"
+          data={primaryData}
+          columns={selectColumns}
+          selectOnRowClick
+          onSelectChange={onSelectChange}
+        />,
+      );
+      await wrapper.find('tbody tr').trigger('click');
+      expect(onSelectChange).toHaveBeenCalledTimes(1);
     });
   });
 });

@@ -279,7 +279,7 @@ describe('Picker', () => {
       expect(modelValue.value).toStrictEqual([seasonOptions[3].value]);
     });
 
-    it('defaultValue[array]', () => {
+    it('defaultValue[array]', async () => {
       const selector = '.t-picker-item__item--active';
 
       // 合法选项值
@@ -289,6 +289,47 @@ describe('Picker', () => {
       // 非法选项值回退到第一项
       const invalid = mountPicker({ defaultValue: ['NOT_EXIST'] });
       expect(invalid.find(selector).text()).toBe(seasonOptions[0].label);
+
+      // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2409
+      // falsy 0 是合法选项值，不能被当成「未设置」
+      const onConfirmZero = vi.fn();
+      const zeroWrapper = mountPicker({
+        columns: [
+          [
+            { label: 'A', value: 1 },
+            { label: 'B', value: 0 },
+          ],
+        ],
+        defaultValue: [0],
+        onConfirm: onConfirmZero,
+      });
+      expect(zeroWrapper.find(selector).text()).toBe('B');
+      await zeroWrapper.find('.t-picker__confirm').trigger('click');
+      expect(onConfirmZero).toBeCalledWith([0], {
+        e: expect.any(MouseEvent),
+        index: [1],
+        label: ['B'],
+      });
+
+      // 数字值不在列中：回退到第一项
+      const onConfirmMissing = vi.fn();
+      const missingWrapper = mountPicker({
+        columns: [
+          [
+            { label: 'A', value: 1 },
+            { label: 'B', value: 2 },
+          ],
+        ],
+        defaultValue: [99],
+        onConfirm: onConfirmMissing,
+      });
+      expect(missingWrapper.find(selector).text()).toBe('A');
+      await missingWrapper.find('.t-picker__confirm').trigger('click');
+      expect(onConfirmMissing).toBeCalledWith([1], {
+        e: expect.any(MouseEvent),
+        index: [0],
+        label: ['A'],
+      });
     });
 
     it('wheelConfig[object]', () => {

@@ -3,7 +3,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { nextTick } from 'vue';
 import { AppIcon as TIconApp } from 'tdesign-icons-vue-next';
 import SwipeCell from '../swipe-cell';
-import type { SwipeActionItem, SwipeCellInstanceFunctions } from '../type';
+import type { SwipeActionItem, SwipeCellInstanceFunctions, TdSwipeCellProps } from '../type';
 import { trigger } from '../../../test/utils/touch';
 
 const BUTTON_WIDTH = 80;
@@ -133,6 +133,44 @@ describe('SwipeCell', () => {
       expect(onDragstart).toHaveBeenCalledTimes(1);
       expect(onChange).toHaveBeenCalledWith('right');
       expect(getTransform(wrapper)).toBe(`translate3d(-${RIGHT_WIDTH}px, 0, 0)`);
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2418
+    it('fullSwipe[boolean]', async () => {
+      // fullSwipe 按整行宽度比例（默认 0.9）判定触发，jsdom 下需 mock 单元格与菜单宽度
+      const mockFullSwipeWidth = (cellWidth: number) =>
+        vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
+          if (this.classList.contains('t-swipe-cell')) return cellWidth;
+          if (this.classList.contains('t-swipe-cell__right')) return BUTTON_WIDTH;
+          return 0;
+        });
+
+      const swipeOnce = async (offsetX: number, extraProps: Partial<TdSwipeCellProps> = {}) => {
+        const onDelete = vi.fn();
+        const wrapper = mount(
+          <SwipeCell
+            content="内容"
+            right={[{ text: '删除', className: 'delete-btn', onClick: onDelete }]}
+            fullSwipe
+            {...extraProps}
+          />,
+        );
+        mockFullSwipeWidth(375);
+        await swipeBy(wrapper.find('.t-swipe-cell'), offsetX);
+        return { onDelete, wrapper };
+      };
+
+      // 未达阈值不触发
+      const short = await swipeOnce(-130);
+      expect(short.onDelete).not.toHaveBeenCalled();
+      // 阈值 0.9 * 375 = 337.5：337 不触发，340 触发
+      const below = await swipeOnce(-337);
+      expect(below.onDelete).not.toHaveBeenCalled();
+      const above = await swipeOnce(-340);
+      expect(above.onDelete).toHaveBeenCalledTimes(1);
+      // fullSwipe 关闭时滑到中间宽度只打开菜单
+      const disabled = await swipeOnce(-350, { fullSwipe: false });
+      expect(disabled.onDelete).not.toHaveBeenCalled();
     });
 
     it('left[array]', () => {

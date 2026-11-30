@@ -224,6 +224,17 @@ describe('Cascader', () => {
       expect($closeBtn.text()).toBe(closeBtn);
     });
 
+    it('filterable[boolean]', () => {
+      const wrapper = mount(<Cascader options={options} filterable />);
+      expect(wrapper.find(`.${name}__filter`).exists()).toBeTruthy();
+    });
+
+    it('filterPlaceholder[string]', () => {
+      const wrapper = mount(<Cascader options={options} filterable filterPlaceholder="搜索地址" />);
+      const $input = wrapper.find(`.${name}__filter .t-input__keyword`);
+      expect($input.attributes('placeholder')).toBe('搜索地址');
+    });
+
     it('header[function]', async () => {
       const wrapper = mount(<Cascader options={options} header={() => <div class="cascader-header">头部内容</div>} />);
       expect(wrapper.find('.cascader-header').exists()).toBeTruthy();

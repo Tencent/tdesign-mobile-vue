@@ -1,6 +1,6 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ref } from 'vue';
+import { ref, nextTick } from 'vue';
 import TreeSelect from '../index';
 import { SideBarItem } from '../../side-bar';
 import { CheckboxGroup, Checkbox } from '../../checkbox';
@@ -106,6 +106,21 @@ describe('TreeSelect', () => {
 
     // filterable 已在 props.ts 声明，但组件内部未实现搜索渲染与过滤逻辑，无行为差异可断言
     it.todo('filterable[boolean]');
+
+    // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2416
+    it('customValue[array]', async () => {
+      // customValue 优先于 value
+      const wrapper = mount(<TreeSelect options={options} value={defaultValue} customValue={['2', '2-1', '2-1-2']} />);
+      await nextTick();
+      expect(wrapper.findComponent(RadioGroup).props('modelValue')).toBe('2-1-2');
+
+      // 空数组时不选中任何项
+      const empty = mount(<TreeSelect options={options} customValue={[]} />);
+      await nextTick();
+      expect(empty.findAll('.t-side-bar-item--active')).toHaveLength(0);
+      expect(empty.find('.t-tree-select__item--active').exists()).toBe(false);
+      expect(empty.find('.t-radio__icon--checked').exists()).toBe(false);
+    });
 
     it('height[string]', () => {
       const wrapper = mount(<TreeSelect options={options} value={defaultValue} height="90vh" />);
@@ -351,6 +366,38 @@ describe('TreeSelect', () => {
       await $checkboxes[1].trigger('click');
       expect(onMultipleChange).toHaveBeenCalledTimes(1);
       expect(onMultipleChange).toHaveBeenLastCalledWith(['1', '1-1', ['1-1-1', '1-1-2']], 2);
+    });
+
+    it('change fills parent values when initial value is empty', async () => {
+      const onChange = vi.fn();
+      const wrapper = mount({
+        setup() {
+          const value = ref([]);
+          return () => <TreeSelect options={options} value={value.value} onChange={onChange} />;
+        },
+      });
+      await nextTick();
+      const $radios = wrapper.findAllComponents(Radio);
+      await $radios[1].trigger('click');
+      // 空初始值点击叶子时补齐父级值，与非空初始值行为一致
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenLastCalledWith(['1', '1-1', '1-1-2'], 2);
+    });
+
+    it('change with customValue', async () => {
+      const onChange = vi.fn();
+      const wrapper = mount(<TreeSelect options={options} customValue={[]} onChange={onChange} />);
+      await nextTick();
+      expect(wrapper.find('.t-radio__icon--checked').exists()).toBe(false);
+      // customValue 模式下点击叶子：选中哪一项就是哪一项，不绑定父级
+      const $radios = wrapper.findAllComponents(Radio);
+      await $radios[0].trigger('click');
+      await nextTick();
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenLastCalledWith([undefined, undefined, '1-1-1'], 2);
+      expect(wrapper.find('.t-radio__icon--checked').exists()).toBe(true);
+      expect(wrapper.findAll('.t-side-bar-item--active')).toHaveLength(0);
+      expect(wrapper.find('.t-tree-select__item--active').exists()).toBe(false);
     });
 
     it('update:value', async () => {

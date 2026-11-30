@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { describe, it, expect, vi } from 'vitest';
 import { ref } from 'vue';
 import { DropdownMenu, DropdownItem } from '../index';
@@ -26,6 +26,47 @@ describe('DropdownItem', () => {
       await sleep(200);
       expect(wrapper.find(`.${name}__item`).classes()).not.toContain(`${name}__item--disabled`);
       expect(wrapper.find(`.${prefix}-dropdown-item`).isVisible()).toBe(true);
+    });
+
+    // Issue: https://github.com/Tencent/tdesign-mobile-vue/pull/2404
+    it.each([false, true])('disabled[boolean] & multiple[%s]', async (multiple) => {
+      const disabled = ref(false);
+      const onChange = vi.fn();
+      const onUpdateValue = vi.fn();
+      const onClose = vi.fn();
+      const wrapper = mount(() => (
+        <DropdownMenu duration={0}>
+          <DropdownItem
+            value={multiple ? ['option_0'] : 'option_0'}
+            multiple={multiple}
+            onUpdate:value={onUpdateValue}
+            onClose={onClose}
+            label="Menu"
+            disabled={disabled.value}
+            options={options}
+            onChange={onChange}
+          />
+        </DropdownMenu>
+      ));
+
+      await wrapper.get(`.${name}__item`).trigger('click');
+      const selector = multiple ? '.t-checkbox' : '.t-radio';
+      expect(wrapper.findAll(selector)).toHaveLength(3);
+      expect(wrapper.findComponent({ name: 'TPopup' }).props('visible')).toBe(true);
+      // 展开中禁用：立即收起并派发 close
+      disabled.value = true;
+      await flushPromises();
+      expect(wrapper.findComponent({ name: 'TPopup' }).props('visible')).toBe(false);
+      expect(onClose).toHaveBeenCalledTimes(1);
+      // 禁用状态下点击选项不产生选中
+      await wrapper.findAll(selector)[1].trigger('click');
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onUpdateValue).not.toHaveBeenCalled();
+      // 重新启用后可再次展开
+      disabled.value = false;
+      await wrapper.vm.$nextTick();
+      await wrapper.get(`.${name}__item`).trigger('click');
+      expect(wrapper.findComponent({ name: 'TPopup' }).props('visible')).toBe(true);
     });
 
     it('footer[function]', async () => {

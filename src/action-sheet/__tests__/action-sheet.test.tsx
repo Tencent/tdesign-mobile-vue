@@ -195,6 +195,23 @@ describe('ActionSheet', () => {
       expect(onSelected).toHaveBeenLastCalledWith('确定', 0);
     });
 
+    it('update:visible', async () => {
+      const onUpdateVisible = vi.fn();
+      const wrapper = mount(ActionSheet, {
+        props: {
+          theme: 'list',
+          visible: true,
+          items: ['确定', '删除'],
+          'onUpdate:visible': onUpdateVisible,
+        },
+      });
+      // 挂载后未交互不派发
+      expect(onUpdateVisible).not.toHaveBeenCalled();
+      // 选中选项关闭弹层，派发 update:visible 以支持 v-model:visible
+      await wrapper.findAll(`.${name}__list-item`)[0].trigger('click');
+      expect(onUpdateVisible).toHaveBeenCalledWith(false);
+    });
+
     it('cancel', async () => {
       const onCancel = vi.fn();
       const wrapper = mount(() => <ActionSheet visible items={['确定', '删除']} onCancel={onCancel} />);
