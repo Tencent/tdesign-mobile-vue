@@ -8,7 +8,8 @@ const createLock = (name: string, initialVisibility = true) => {
   const Lock = defineComponent({
     setup() {
       useLockScroll(ref(), () => visible.value, name);
-      return () => null;
+      // 显式标注返回类型，避免部分 vue-tsc/TS 组合下上下文推导失败报 TS7011
+      return (): null => null;
     },
   });
   return { visible, Lock };
