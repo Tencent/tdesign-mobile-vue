@@ -254,6 +254,7 @@ export default defineComponent({
         <BaseTable
           ref={primaryTableRef}
           {...p}
+          v-slots={context.slots}
           class={[primaryTableClasses.value, p.class]}
           columns={tColumns.value}
           rowClassName={tRowClassNames.value}
