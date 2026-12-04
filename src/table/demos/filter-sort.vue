@@ -58,7 +58,7 @@ const columns = ref([
       ],
       showConfirmAndReset: true,
     },
-    cell: (h, { row }) => (
+    cell: (h: any, { row }: any) => (
       <t-tag theme={statusNameListMap[row.status].theme} variant="light">
         {statusNameListMap[row.status].label}
       </t-tag>
@@ -133,7 +133,7 @@ const sortRequest = (sortInfo: any) => {
     }
     const dataNew = initData
       .concat()
-      .sort((a, b) =>
+      .sort((a: any, b: any) =>
         sortInfo.descending ? b[sortInfo.sortBy] - a[sortInfo.sortBy] : a[sortInfo.sortBy] - b[sortInfo.sortBy],
       );
     data.value = [...dataNew];
